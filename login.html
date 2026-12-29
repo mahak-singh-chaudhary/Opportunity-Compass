@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,24 +38,18 @@
                 <form id="loginForm">
 
                     <label for="email">Email Address</label>
-                    <input
-                        type="email"
-                        id="email"
-                        placeholder="Enter your email address"
-                        required
-                    >
+                    <input type="email" id="email" placeholder="Enter your email address" required>
 
                     <label for="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Enter your password"
-                        required
-                    >
+                    <input type="password" id="password" placeholder="Enter your password" required>
 
                     <button type="submit" id="loginButton">Login</button>
 
                 </form>
+
+                <a href="dashboard.html?guest=true" id="guestButton">
+                    Continue as Guest
+                </a>
 
                 <p class="signup-link">
                     Don't have an account?
@@ -67,5 +62,7 @@
 
     </div>
 
+    <script type="module" src="./login.js"></script>
 </body>
+
 </html>

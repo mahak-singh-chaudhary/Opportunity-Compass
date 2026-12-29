@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opportunities | Opportunity Compass</title>
+    <link rel="stylesheet" href="opportunity.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <a href="dashboard.html" class="logo">
+            <span class="logo-star">💫</span>
+            <span class="logo-opportunity">Opportunity</span>
+            <span class="logo-compass">Compass</span>
+        </a>
+
+        <a href="notifications.html" class="notification-link" aria-label="Notifications">
+            🔔
+        </a>
+    </header>
+
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <p class="sidebar-heading">MENU</p>
+        <nav>
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="profile.html" class="nav-link">
+                <span>♙</span> My Profile
+            </a>
+
+            <a href="opportunity.html" class="nav-link active">
+                <span>✧</span> Opportunities
+            </a>
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- COMPACT HERO SECTION -->
+        <section class="hero-section">
+
+            <div class="hero-text">
+                <span class="hero-label">YOUR NEXT POSSIBILITY STARTS HERE</span>
+
+                <h1>Discover Opportunities</h1>
+
+                <p>
+                    Explore opportunities that match your interests and goals.
+                </p>
+            </div>
+
+            <div class="search-container">
+                <input type="search" id="searchInput" placeholder="Search opportunities..."
+                    aria-label="Search opportunities">
+
+                <button id="searchButton" aria-label="Search">
+                    🔍
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- INTEREST EXPLORER -->
+        <section class="interest-section">
+
+            <div class="interest-heading">
+                <div>
+                    <h2>Explore Your Interests</h2>
+                    <p>
+                        Choose what you want to discover.
+                    </p>
+                </div>
+
+                <span class="interest-count" id="interestCount">
+                    0 interests
+                </span>
+            </div>
+
+            <div class="interest-controls">
+
+                <div class="select-wrapper">
+                    <select id="categorySelect" aria-label="Choose opportunity category">
+                        <option value="All">All Opportunities</option>
+                    </select>
+                </div>
+
+                <button id="clearFilters" class="reset-button">
+                    Reset
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULTS -->
+        <section class="results-section">
+
+            <div class="results-heading">
+                <div>
+                    <h2 id="resultsTitle">Matching Opportunities</h2>
+                    <p id="resultsSubtitle">
+                        Opportunities based on your selected interests.
+                    </p>
+                </div>
+
+                <select id="sortFilter" class="sort-select" aria-label="Sort opportunities">
+                    <option value="default">Recommended</option>
+                    <option value="az">Name: A to Z</option>
+                    <option value="za">Name: Z to A</option>
+                </select>
+            </div>
+
+
+            <!-- OPPORTUNITY CARDS -->
+            <div id="opportunityGrid" class="opportunity-grid"></div>
+
+
+            <!-- NO RESULTS -->
+            <div id="noResults" class="no-results" style="display:none;">
+
+                <div class="no-results-icon">🔎</div>
+
+                <h3>No opportunities found</h3>
+
+                <p>
+                    Try choosing another interest or changing your search.
+                </p>
+
+                <button id="showAllButton">
+                    Show All Opportunities
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION NOTE -->
+        <div class="information-note">
+            <strong>Important:</strong>
+            Some listings on this prototype are demonstration examples.
+            Always check the official provider's website for verified
+            opportunities, eligibility conditions and deadlines.
+        </div>
+
+    </main>
+
+
+    <!-- OPPORTUNITY DETAILS MODAL -->
+    <div id="opportunityModal" class="modal-overlay">
+
+        <div class="modal-box">
+
+            <button id="closeModal" class="close-modal" aria-label="Close">
+                &times;
+            </button>
+
+            <div id="modalContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <script src="opportunity.js"></script>
+
+</body>
+
+</html>

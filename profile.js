@@ -1,152 +1,298 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged,
+    updateProfile
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+
 // =====================================
-// OPPORTUNITY COMPASS - PROFILE SYSTEM
+// FIREBASE CONFIGURATION
 // =====================================
 
+const firebaseConfig = {
+    apiKey: "AIzaSyBgxjWyZ6DKzH41avPCs-XDTi4DCZWkD7A",
+    authDomain: "opportunity-campass.firebaseapp.com",
+    projectId: "opportunity-campass",
+    storageBucket: "opportunity-campass.firebasestorage.app",
+    messagingSenderId: "337938408294",
+    appId: "1:337938408294:web:0c7b0fd2f9ab8ed000dea7"
+};
 
-// 1. GET HTML ELEMENTS
-
-const profileForm = document.getElementById("profileForm");
-
-const categorySections = document.querySelectorAll(".category-section");
-
-const saveProfileButton = document.getElementById("saveProfileButton");
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
 
-// 2. GET SELECTED CATEGORIES
+// =====================================
+// HTML ELEMENTS
+// =====================================
 
-const selectedCategories = JSON.parse(
-    localStorage.getItem("selectedProfileTypes") || "[]"
+const profileName = document.getElementById("profileName");
+const profileEmail = document.getElementById("profileEmail");
+const avatarInitial = document.getElementById("avatarInitial");
+
+const fullName = document.getElementById("fullName");
+const emailInput = document.getElementById("email");
+
+const saveButton = document.getElementById("saveProfileButton");
+const cancelButton = document.getElementById("cancelProfileButton");
+const editButton = document.getElementById("editProfileButton");
+
+const dateOfBirth = document.getElementById("dateOfBirth");
+const age = document.getElementById("age");
+
+const profileImage = document.getElementById("profileImage");
+const profileAvatar = document.getElementById("profileAvatar");
+
+const interestList = document.getElementById("interestList");
+
+
+// =====================================
+// ALL PROFILE INPUTS
+// =====================================
+
+const profileFields = document.querySelectorAll(
+    ".profile-content input:not([type='file']), .profile-content select, .profile-content textarea"
 );
 
 
-// 3. DISPLAY PERSONALIZED PROFILE SECTIONS
+// =====================================
+// CURRENT USER
+// =====================================
 
-function displayProfileSections() {
+let currentUser = null;
 
-    // Check whether categories were selected
 
-    if (selectedCategories.length === 0) {
+// =====================================
+// DISPLAY USER INFORMATION
+// =====================================
 
-        alert("Please select your profile category first.");
+function displayUser(user) {
 
-        window.location.href = "choose-profile.html";
+    const name = user.displayName || user.email.split("@")[0];
 
-        return;
+    profileName.textContent = name;
+    profileEmail.textContent = user.email;
 
-    }
+    fullName.value = name;
+    emailInput.value = user.email;
 
-    // Display only the sections matching selected categories
+    avatarInitial.textContent = name
+        .split(" ")
+        .map(word => word.charAt(0))
+        .join("")
+        .substring(0, 2)
+        .toUpperCase();
+}
 
-    categorySections.forEach(function(section) {
 
-        const category = section.dataset.category;
+// =====================================
+// LOAD SAVED PROFILE
+// =====================================
 
-        if (selectedCategories.includes(category)) {
+function loadProfile(user) {
 
-            section.hidden = false;
+    const savedData = JSON.parse(
+        localStorage.getItem("opportunityCompassProfile_" + user.uid) || "{}"
+    );
 
-        } else {
+    profileFields.forEach(field => {
 
-            section.hidden = true;
-
+        if (field.id && savedData[field.id] !== undefined) {
+            field.value = savedData[field.id];
         }
 
     });
+
+    fullName.value = savedData.fullName || user.displayName || user.email.split("@")[0];
+    emailInput.value = user.email;
+
+    if (savedData.profilePhoto) {
+        profileAvatar.style.backgroundImage = `url("${savedData.profilePhoto}")`;
+        avatarInitial.style.display = "none";
+    }
+
+    if (savedData.interests && savedData.interests.length) {
+
+        interestList.innerHTML = "";
+
+        savedData.interests.forEach(interest => {
+
+            const tag = document.createElement("span");
+            tag.textContent = interest;
+            tag.className = "interest-tag";
+
+            interestList.appendChild(tag);
+
+        });
+
+    }
 
 }
 
 
-// Run the function when the page loads
+// =====================================
+// SAVE PROFILE
+// =====================================
 
-displayProfileSections();
+saveButton.addEventListener("click", async function () {
 
+    if (!currentUser) return;
 
-// 4. SAVE PROFILE INFORMATION
+    const profileData = {};
 
-profileForm.addEventListener("submit", function(event) {
+    profileFields.forEach(field => {
 
-    event.preventDefault();
-
-    // Collect basic information
-
-    const profileData = {
-
-        fullName: document.getElementById("fullName").value,
-
-        age: document.getElementById("age").value,
-
-        location: document.getElementById("location").value,
-
-        education: document.getElementById("education").value,
-
-
-        // Selected profile categories
-
-        categories: selectedCategories,
-
-
-        // Collect all form information
-
-        details: {},
-
-
-        // Collect opportunity interests
-
-        interests: []
-
-    };
-
-
-    // Collect information from visible profile sections
-
-    categorySections.forEach(function(section) {
-
-        if (!section.hidden) {
-
-            const inputs = section.querySelectorAll(
-                "input, select, textarea"
-            );
-
-            inputs.forEach(function(input) {
-
-                if (input.name) {
-
-                    profileData.details[input.name] = input.value;
-
-                }
-
-            });
-
+        if (field.id) {
+            profileData[field.id] = field.value;
         }
 
     });
 
+    profileData.fullName = fullName.value.trim();
 
-    // Collect selected opportunity interests
+    profileData.profilePhoto = localStorage.getItem(
+        "profilePhoto_" + currentUser.uid
+    ) || "";
 
-    const selectedInterests = document.querySelectorAll(
-        'input[name="interests"]:checked'
+    const selectedInterests = JSON.parse(
+        localStorage.getItem("opportunityInterests") || "[]"
     );
 
-    selectedInterests.forEach(function(interest) {
-
-        profileData.interests.push(interest.value);
-
-    });
-
-
-    // Save profile information in browser storage
+    profileData.interests = selectedInterests;
 
     localStorage.setItem(
-        "opportunityCompassProfile",
+        "opportunityCompassProfile_" + currentUser.uid,
         JSON.stringify(profileData)
     );
 
+    try {
 
-    // Confirmation message
+        await updateProfile(currentUser, {
+            displayName: profileData.fullName
+        });
 
-    alert(
-        "Your profile has been saved successfully! Welcome to Opportunity Compass."
-    );
+        displayUser(currentUser);
+
+        alert("Your profile has been saved successfully!");
+
+    } catch (error) {
+
+        alert("Unable to update your name: " + error.message);
+
+    }
+
+});
+
+
+// =====================================
+// EDIT PROFILE
+// =====================================
+
+editButton.addEventListener("click", function () {
+
+    fullName.focus();
+
+});
+
+
+// =====================================
+// CANCEL CHANGES
+// =====================================
+
+cancelButton.addEventListener("click", function () {
+
+    if (currentUser) {
+        loadProfile(currentUser);
+        displayUser(currentUser);
+    }
+
+});
+
+
+// =====================================
+// AUTOMATIC AGE CALCULATION
+// =====================================
+
+dateOfBirth.addEventListener("change", function () {
+
+    if (!dateOfBirth.value) return;
+
+    const birthDate = new Date(dateOfBirth.value);
+    const today = new Date();
+
+    let calculatedAge = today.getFullYear() - birthDate.getFullYear();
+
+    const monthDifference = today.getMonth() - birthDate.getMonth();
+
+    if (
+        monthDifference < 0 ||
+        (monthDifference === 0 && today.getDate() < birthDate.getDate())
+    ) {
+        calculatedAge--;
+    }
+
+    age.value = calculatedAge;
+
+});
+
+
+// =====================================
+// PROFILE PHOTO UPLOAD
+// =====================================
+
+profileImage.addEventListener("change", function () {
+
+    const file = profileImage.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image file.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+
+        const imageData = event.target.result;
+
+        profileAvatar.style.backgroundImage = `url("${imageData}")`;
+        avatarInitial.style.display = "none";
+
+        localStorage.setItem(
+            "profilePhoto_" + currentUser.uid,
+            imageData
+        );
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+// =====================================
+// AUTHENTICATION CHECK
+// =====================================
+
+onAuthStateChanged(auth, function (user) {
+
+    if (user) {
+
+        currentUser = user;
+
+        displayUser(user);
+        loadProfile(user);
+
+    } else {
+
+        alert("Please log in to view your profile.");
+
+        window.location.href = "login.html";
+
+    }
 
 });

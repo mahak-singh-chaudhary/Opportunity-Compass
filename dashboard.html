@@ -1,54 +1,188 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | Opportunity Compass\</title>
-    <link rel="stylesheet" href="dashboard.css">
+
+    <title>Dashboard | Opportunity Compass</title>
+
+    <link rel="stylesheet" href="./dashboard.css">
+    <script src="./dashboard.js" defer></script>
 </head>
 
 <body>
 
-    <body>
+    <!-- Top Header -->
+    <header class="dashboard-header">
 
-        <!-- Dashboard Navigation -->
-        <nav class="dashboard-navbar">
+        <div class="logo">
+            💫 Opportunity <span>Compass</span>
+        </div>
 
-            <div class="logo">
-                ✦ Opportunity <span>Compass</span>
-            </div>
+        <div class="header-right">
+            <button class="notification-button" aria-label="Notifications" title="Notifications"
+                onclick="window.location.href='./notifications.html'">
+                🔔
+                <span class="notification-dot"></span>
+            </button>
+        </div>
 
-            <div class="nav-links">
-                <a href="index.html">Home</a>
-                <a href="dashboard.html" class="active">Dashboard</a>
-                <a href="saved.html">Saved</a>
-            </div>
+    </header>
 
-            <div class="profile-menu">
-                <span class="profile-icon">👤</span>
-                <span>My Profile</span>
-            </div>
+    <!-- Main Dashboard Layout -->
+    <div class="dashboard-layout">
 
-        </nav>
-        <!-- Welcome Section -->
-        <section class="welcome-section">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
 
-            <div class="welcome-text">
-                <p class="welcome-label">YOUR OPPORTUNITY JOURNEY STARTS HERE</p>
+            <p class="sidebar-heading">MENU</p>
 
-                <h1>Welcome to Opportunity Compass! 💫</h1>
+            <nav class="sidebar-nav">
 
-                <p>
-                    Discover opportunities that match your interests,
-                    explore your potential, and take your next big step.
-                </p>
-            </div>
+                <a href="./dashboard.html" class="sidebar-link active">
+                    <span class="sidebar-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
 
-        </section>
+                <a href="./profile.html" class="sidebar-link">
+                    <span class="sidebar-icon">👤</span>
+                    <span>My Profile</span>
+                </a>
 
-    </body>
+                <a href="./opportunity.html" class="sidebar-link">
+                    <span class="sidebar-icon">✧</span>
+                    <span>Opportunities</span>
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+
+            <!-- Colourful Dashboard Heading -->
+            <section class="dashboard-heading">
+
+                <div class="heading-text">
+
+                    <h1>Your Dashboard</h1>
+
+                    <p>
+                        Keep track of your opportunity progress.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Dashboard Cards -->
+            <section class="dashboard-overview">
+
+                <div class="dashboard-cards">
+
+                    <!-- Card 1: Saved Opportunities -->
+                    <article class="dashboard-card saved-card">
+
+                        <div class="card-top">
+
+                            <div class="card-icon pink-icon">
+                                ♡
+                            </div>
+
+                        </div>
+
+                        <h2>Saved Opportunities</h2>
+
+                        <p>
+                            View all the opportunities you have
+                            bookmarked and saved for later.
+                        </p>
+
+                        <a href="#saved-opportunities" class="card-link">
+                            View Saved <span>→</span>
+                        </a>
+
+                    </article>
+
+                    <!-- Card 2: Applications and Progress -->
+                    <article class="dashboard-card application-card">
+
+                        <div class="card-top">
+
+                            <div class="card-icon blue-icon">
+                                ✓
+                            </div>
+
+                        </div>
+
+                        <h2>Applications &amp; Progress</h2>
+
+                        <p>
+                            Track opportunities where you have
+                            submitted your application and monitor
+                            their status.
+                        </p>
+
+                        <a href="#applications" class="card-link">
+                            Track Progress <span>→</span>
+                        </a>
+
+                    </article>
+
+                    <!-- Card 3: Opportunities Being Pursued -->
+                    <article class="dashboard-card pursuing-card">
+
+                        <div class="card-top">
+
+                            <div class="card-icon green-icon">
+                                ✧
+                            </div>
+
+                        </div>
+
+                        <h2>Opportunities You're Pursuing</h2>
+
+                        <p>
+                            View opportunities you are interested
+                            in and planning to apply for.
+                        </p>
+
+                        <a href="#interested-opportunities" class="card-link">
+                            View Opportunities <span>→</span>
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- Future Opportunities View -->
+            <section id="explore-opportunities" class="hidden-view">
+                <h2>Explore Opportunities</h2>
+            </section>
+
+            <!-- Future Saved Opportunities View -->
+            <section id="saved-opportunities" class="hidden-view">
+                <h2>Saved Opportunities</h2>
+            </section>
+
+            <!-- Future Applications View -->
+            <section id="applications" class="hidden-view">
+                <h2>Applications &amp; Progress</h2>
+            </section>
+
+            <!-- Future Pursuing Opportunities View -->
+            <section id="interested-opportunities" class="hidden-view">
+                <h2>Opportunities You're Pursuing</h2>
+            </section>
+
+        </main>
+
+    </div>
+
 </body>
 
 </html>
