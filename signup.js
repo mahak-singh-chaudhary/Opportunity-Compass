@@ -4,7 +4,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 import {
     getAuth,
     createUserWithEmailAndPassword,
-    updateProfile
+    updateProfile,
+    signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 
@@ -47,6 +48,9 @@ signupForm.addEventListener("submit", async function (event) {
             displayName: fullName
         });
 
+        // Remove guest mode after successful account creation
+        sessionStorage.removeItem("opportunityCompassGuest");
+
         alert("Account created successfully! Welcome to Opportunity Compass.");
 
         window.location.href = "profile.html";
@@ -54,6 +58,33 @@ signupForm.addEventListener("submit", async function (event) {
     } catch (error) {
 
         alert("Signup failed: " + error.message);
+
+    }
+
+});
+
+
+// Continue as Guest
+const guestButton = document.getElementById("guestButton");
+
+guestButton.addEventListener("click", async function () {
+
+    try {
+
+        // Sign out any previously active Firebase account
+        await signOut(auth);
+
+        // Mark this browser tab as a guest session
+        sessionStorage.setItem("opportunityCompassGuest", "true");
+
+        // Open the dashboard
+        window.location.href = "dashboard.html";
+
+    } catch (error) {
+
+        alert("Unable to continue as guest. Please try again.");
+
+        console.error("Guest access error:", error);
 
     }
 
