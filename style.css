@@ -1,0 +1,411 @@
+/* =========================================
+   OPPORTUNITY COMPASS
+   MAIN WEBSITE STYLES
+========================================= */
+
+/* ===== BASIC RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== COLOUR PALETTE ===== */
+:root {
+    --background: #eef0f4;
+    --surface: #ffffff;
+
+    --text: #292e38;
+    --muted: #727b89;
+    --border: #d9dee6;
+
+    --primary: #91c5ed;
+    --primary-hover: #b2d9f5;
+
+    --soft-blue: #dceafa;
+    --blue-text: #354d69;
+
+    --pink: #f5b8c6;
+    --dusty-rose: #c98796;
+
+    --green: #78b994;
+    --yellow: #d9bd78;
+    --red: #bd737b;
+
+    --dark: #292e38;
+    --dark-surface: #363c47;
+
+    --shadow: 0 8px 30px rgba(30, 40, 55, 0.09);
+}
+
+/* ===== GENERAL ===== */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* ===== NAVIGATION ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: var(--dark);
+    border-bottom: 1px solid #444b57;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 700;
+    color: #f5f5f7;
+}
+
+/* Original logo colours preserved */
+.logo span {
+    color: rgb(251, 177, 190);
+}
+
+.logo .logo-star {
+    display: inline-block;
+    font-size: 25px;
+    margin-right: 2px;
+    filter: sepia(1) saturate(4) hue-rotate(5deg) drop-shadow(0 0 5px rgba(218, 165, 32, 0.5));
+    vertical-align: -3px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #c1c6d0;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.login-btn {
+    color: #f5f5f7;
+    font-weight: 600;
+}
+
+.signup-btn {
+    background: var(--primary);
+    color: #292e38;
+    border: none;
+    padding: 10px 19px;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    max-width: 1150px;
+    margin: auto;
+    padding: 100px 25px 75px;
+
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+
+    align-items: center;
+    gap: 55px;
+}
+
+.hero-label {
+    display: inline-block;
+    background: #dceafa;
+    color: #5279a8;
+
+    padding: 7px 13px;
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+    color: #292e38;
+}
+
+.hero h1 span {
+    color: #648fc1;
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 540px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.primary-btn {
+    display: inline-block;
+
+    background: var(--primary);
+    color: #292e38;
+
+    padding: 14px 24px;
+    border-radius: 9px;
+
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.primary-btn:hover,
+.signup-btn:hover {
+    background: var(--primary-hover);
+}
+
+/* ===== OPPORTUNITY PREVIEW ===== */
+.preview-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+
+    border-radius: 17px;
+    padding: 25px;
+
+    box-shadow: var(--shadow);
+}
+
+.preview-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+.preview-heading h3 {
+    font-size: 17px;
+    color: var(--text);
+}
+
+.live-label {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.opportunity-item {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.opportunity-item:last-child {
+    border-bottom: none;
+}
+
+.opportunity-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.opportunity-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 8px;
+
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.match {
+    font-weight: 700;
+    color: var(--green);
+}
+
+.match.yellow {
+    color: var(--yellow);
+}
+
+.preview-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+/* ===== FEATURES SECTION ===== */
+.features {
+    padding: 75px 7%;
+    background: var(--soft-blue);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 42px;
+}
+
+.section-heading h2 {
+    color: #293747;
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: #52647a;
+}
+
+/* ===== FEATURE CARDS ===== */
+.feature-grid {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    background: #ffffff;
+    border: 1px solid #d5e0ed;
+
+    border-radius: 13px;
+    padding: 25px;
+
+    box-shadow: 0 6px 20px rgba(35, 55, 80, 0.07);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(35, 55, 80, 0.12);
+}
+
+.feature-icon {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    background: #eaf1fa;
+    color: #5279a8;
+
+    border-radius: 10px;
+    margin-bottom: 17px;
+
+    font-size: 20px;
+}
+
+.feature-card h3 {
+    color: #293747;
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.feature-card p {
+    color: #68788b;
+    font-size: 14px;
+}
+
+/* ===== ABOUT US SECTION ===== */
+.about-section {
+    background: #292e38;
+    border-top: 1px solid #ddcbd1;
+}
+
+.about-section .section-heading h2 {
+    color: #dceafa;
+}
+
+.about-section .section-heading p {
+    color: #d3c3cd;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    padding: 25px;
+
+    background: var(--dark);
+    color: #c1c6d0;
+
+    font-size: 13px;
+    border-top: 1px solid #0e0f10;
+    background-color: #0e0f10;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 800px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 65px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .nav-actions {
+        gap: 8px;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .features {
+        padding: 55px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+}

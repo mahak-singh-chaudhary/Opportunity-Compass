@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complete Your Profile | Opportunity Compass</title>
+
+    <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="profile-header">
+        <a href="index.html" class="logo">
+            💫 Opportunity <span>Compass</span>
+        </a>
+
+        <p>Personalise your journey</p>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="profile-container">
+
+        <div class="page-heading">
+            <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+
+            <h1>Let's build your profile.</h1>
+
+            <p>
+                Tell us a little about yourself so we can discover
+                opportunities that match your interests, goals and needs.
+            </p>
+        </div>
+
+
+        <form id="profileForm">
+
+            <!-- BASIC INFORMATION -->
+            <section class="form-card">
+
+                <h2>01. Basic Information</h2>
+
+                <p class="section-description">
+                    Let's get to know you.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName"
+                            placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" name="age"
+                            min="1" max="120" placeholder="Enter your age" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Current Location *</label>
+                        <input type="text" id="location" name="location"
+                            placeholder="City, State, Country" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="education">Highest Education Level</label>
+                        <select id="education" name="education">
+                            <option value="">Select education level</option>
+                            <option>Below Class 10</option>
+                            <option>Class 10</option>
+                            <option>Class 12</option>
+                            <option>Diploma</option>
+                            <option>Undergraduate</option>
+                            <option>Postgraduate</option>
+                            <option>Master's Degree</option>
+                            <option>Doctorate</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 02. STUDENT PROFILE -->
+            <section class="form-card category-section"
+                data-category="student" hidden>
+
+                <h2>02. Student Profile</h2>
+
+                <p class="section-description">
+                    Tell us about your current studies.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="studentClass">Current Class / Course</label>
+                        <input type="text" id="studentClass" name="studentClass"
+                            placeholder="e.g. Class 12, B.Com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentInstitution">School / Institution</label>
+                        <input type="text" id="studentInstitution"
+                            name="studentInstitution" placeholder="Institution name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentYear">Current Academic Year</label>
+                        <input type="text" id="studentYear" name="studentYear"
+                            placeholder="e.g. First year">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentInterests">Favourite Subjects</label>
+                        <input type="text" id="studentInterests"
+                            name="studentInterests" placeholder="e.g. Science, Maths">
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 03. UNDERGRADUATE PROFILE -->
+            <section class="form-card category-section"
+                data-category="undergraduate" hidden>
+
+                <h2>03. Undergraduate Profile</h2>
+
+                <p class="section-description">
+                    Tell us about your undergraduate degree.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="ugCourse">Degree / Course</label>
+                        <input type="text" id="ugCourse" name="ugCourse"
+                            placeholder="e.g. B.Tech, B.Sc, B.A">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ugInstitution">College / University</label>
+                        <input type="text" id="ugInstitution" name="ugInstitution">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ugYear">Current Year</label>
+                        <select id="ugYear" name="ugYear">
+                            <option value="">Select year</option>
+                            <option>First Year</option>
+                            <option>Second Year</option>
+                            <option>Third Year</option>
+                            <option>Fourth Year</option>
+                            <option>Final Year</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ugField">Field of Study</label>
+                        <input type="text" id="ugField" name="ugField"
+                            placeholder="e.g. Computer Science">
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 04. POSTGRADUATE PROFILE -->
+            <section class="form-card category-section"
+                data-category="postgraduate" hidden>
+
+                <h2>04. Postgraduate Profile</h2>
+
+                <p class="section-description">
+                    Share your postgraduate education details.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="pgCourse">Postgraduate Course</label>
+                        <input type="text" id="pgCourse" name="pgCourse">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pgInstitution">University / Institution</label>
+                        <input type="text" id="pgInstitution" name="pgInstitution">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pgSpecialisation">Specialisation</label>
+                        <input type="text" id="pgSpecialisation"
+                            name="pgSpecialisation">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pgYear">Year of Study</label>
+                        <input type="text" id="pgYear" name="pgYear">
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 05. MASTER'S PROFILE -->
+            <section class="form-card category-section"
+                data-category="master" hidden>
+
+                <h2>05. Master's Profile</h2>
+
+                <p class="section-description">
+                    Tell us about your Master's degree.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="masterDegree">Master's Degree</label>
+                        <input type="text" id="masterDegree" name="masterDegree"
+                            placeholder="e.g. M.Tech, MBA, M.Sc">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="masterUniversity">University</label>
+                        <input type="text" id="masterUniversity"
+                            name="masterUniversity">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="masterSpecialisation">Specialisation</label>
+                        <input type="text" id="masterSpecialisation"
+                            name="masterSpecialisation">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="masterYear">Completion Year / Expected Year</label>
+                        <input type="text" id="masterYear" name="masterYear">
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 06. WORKER PROFILE -->
+            <section class="form-card category-section"
+                data-category="worker" hidden>
+
+                <h2>06. Worker Profile</h2>
+
+                <p class="section-description">
+                    Tell us about your professional experience.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="workType">Type of Work</label>
+                        <input type="text" id="workType" name="workType">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="workExperience">Work Experience</label>
+                        <select id="workExperience" name="workExperience">
+                            <option value="">Select experience</option>
+                            <option>Less than 1 year</option>
+                            <option>1–3 years</option>
+                            <option>3–5 years</option>
+                            <option>5–10 years</option>
+                            <option>More than 10 years</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="workSkills">Skills</label>
+                        <input type="text" id="workSkills" name="workSkills"
+                            placeholder="List your skills">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="workEmployment">Employment Type</label>
+                        <select id="workEmployment" name="workEmployment">
+                            <option value="">Select employment type</option>
+                            <option>Full-time</option>
+                            <option>Part-time</option>
+                            <option>Contract</option>
+                            <option>Temporary</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 07. SELF-EMPLOYED PROFILE -->
+            <section class="form-card category-section"
+                data-category="self-employed" hidden>
+
+                <h2>07. Self-Employed Profile</h2>
+
+                <p class="section-description">
+                    Tell us about your independent work or profession.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="selfProfession">Profession / Service</label>
+                        <input type="text" id="selfProfession"
+                            name="selfProfession">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="selfExperience">Years of Experience</label>
+                        <input type="number" id="selfExperience"
+                            name="selfExperience" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="selfIncome">Approximate Monthly Income</label>
+                        <select id="selfIncome" name="selfIncome">
+                            <option value="">Prefer not to say / Select</option>
+                            <option>Below ₹10,000</option>
+                            <option>₹10,000–₹25,000</option>
+                            <option>₹25,000–₹50,000</option>
+                            <option>₹50,000–₹1,00,000</option>
+                            <option>Above ₹1,00,000</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="selfGoals">Professional Goals</label>
+                        <input type="text" id="selfGoals" name="selfGoals">
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 08. HOUSEWIFE PROFILE -->
+            <section class="form-card category-section"
+                data-category="housewife" hidden>
+
+                <h2>08. Homemaker Profile</h2>
+
+                <p class="section-description">
+                    Your skills, interests and ambitions matter.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="homeSkills">Skills and Talents</label>
+                        <input type="text" id="homeSkills" name="homeSkills"
+                            placeholder="e.g. Cooking, teaching, stitching">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="homeInterests">Areas of Interest</label>
+                        <input type="text" id="homeInterests" name="homeInterests">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="homeGoals">Personal / Career Goals</label>
+                        <input type="text" id="homeGoals" name="homeGoals">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="homeWorkPreference">Preferred Opportunity Type</label>
+                        <select id="homeWorkPreference" name="homeWorkPreference">
+                            <option value="">Select preference</option>
+                            <option>Work from Home</option>
+                            <option>Part-time Work</option>
+                            <option>Skill Development</option>
+                            <option>Entrepreneurship</option>
+                            <option>Education</option>
+                            <option>Any Suitable Opportunity</option>
+                        </select>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 09. LABOUR WORKER PROFILE -->
+            <section class="form-card category-section"
+                data-category="labour-worker" hidden>
+
+                <h2>09. Labour Worker Profile</h2>
+
+                <p class="section-description">
+                    Tell us about your work and skills.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="labourType">Type of Labour Work</label>
+                        <input type="text" id="labourType" name="labourType"
+                            placeholder="e.g. Construction, factory, agricultural">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="labourExperience">Work Experience</label>
+                        <input type="text" id="labourExperience"
+                            name="labourExperience">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="labourSkills">Skills</label>
+                        <input type="text" id="labourSkills" name="labourSkills">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="labourLocation">Preferred Work Location</label>
+                        <input type="text" id="labourLocation"
+                            name="labourLocation">
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 10. JOB SEEKER PROFILE -->
+            <section class="form-card category-section"
+                data-category="job-seeker" hidden>
+
+                <h2>10. Job Seeker Profile</h2>
+
+                <p class="section-description">
+                    Help us understand the kind of job you are looking for.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="jobQualification">Highest Qualification</label>
+                        <input type="text" id="jobQualification"
+                            name="jobQualification">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobExperience">Work Experience</label>
+                        <select id="jobExperience" name="jobExperience">
+                            <option value="">Select experience</option>
+                            <option>Fresher</option>
+                            <option>Less than 1 year</option>
+                            <option>1–3 years</option>
+                            <option>3–5 years</option>
+                            <option>More than 5 years</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobField">Preferred Job Field</label>
+                        <input type="text" id="jobField" name="jobField">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobPreference">Preferred Work Mode</label>
+                        <select id="jobPreference" name="jobPreference">
+                            <option value="">Select preference</option>
+                            <option>Work from Home</option>
+                            <option>On-site</option>
+                            <option>Hybrid</option>
+                            <option>Any</option>
+                        </select>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 11. ENTREPRENEUR PROFILE -->
+            <section class="form-card category-section"
+                data-category="entrepreneur" hidden>
+
+                <h2>11. Entrepreneur Profile</h2>
+
+                <p class="section-description">
+                    Tell us about your business idea and ambitions.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="businessIdea">Business Idea</label>
+                        <textarea id="businessIdea" name="businessIdea"
+                            placeholder="Describe your business idea"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startupStage">Startup Stage</label>
+                        <select id="startupStage" name="startupStage">
+                            <option value="">Select stage</option>
+                            <option>Just an Idea</option>
+                            <option>Planning</option>
+                            <option>Started Working</option>
+                            <option>Already Launched</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fundingNeed">Funding Requirement</label>
+                        <select id="fundingNeed" name="fundingNeed">
+                            <option value="">Select requirement</option>
+                            <option>No Funding Needed</option>
+                            <option>Below ₹1 Lakh</option>
+                            <option>₹1–5 Lakhs</option>
+                            <option>₹5–10 Lakhs</option>
+                            <option>Above ₹10 Lakhs</option>
+                            <option>Not Sure Yet</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="entrepreneurField">Business Sector</label>
+                        <input type="text" id="entrepreneurField"
+                            name="entrepreneurField">
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 12. BUSINESS OWNER PROFILE -->
+            <section class="form-card category-section"
+                data-category="business-owner" hidden>
+
+                <h2>12. Business Owner Profile</h2>
+
+                <p class="section-description">
+                    Share details about your existing business.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="businessName">Business Name</label>
+                        <input type="text" id="businessName" name="businessName">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessType">Business Type</label>
+                        <input type="text" id="businessType" name="businessType">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessYears">Years in Operation</label>
+                        <input type="number" id="businessYears"
+                            name="businessYears" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessRegistration">Business Registration</label>
+                        <select id="businessRegistration"
+                            name="businessRegistration">
+                            <option value="">Select status</option>
+                            <option>Registered</option>
+                            <option>Not Registered</option>
+                            <option>Registration in Progress</option>
+                            <option>Not Sure</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="businessNeeds">What Support Does Your Business Need?</label>
+                        <textarea id="businessNeeds" name="businessNeeds"
+                            placeholder="e.g. Funding, training, expansion, marketing"></textarea>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 13. FARMER PROFILE -->
+            <section class="form-card category-section"
+                data-category="farmer" hidden>
+
+                <h2>13. Farmer Profile</h2>
+
+                <p class="section-description">
+                    Tell us about your agricultural activities.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="farmingType">Type of Farming</label>
+                        <input type="text" id="farmingType" name="farmingType"
+                            placeholder="e.g. Crop, dairy, organic">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="landholding">Landholding Size</label>
+                        <input type="text" id="landholding" name="landholding"
+                            placeholder="e.g. 2 acres">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="crops">Main Crops / Products</label>
+                        <input type="text" id="crops" name="crops">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="farmingLocation">Farm Location</label>
+                        <input type="text" id="farmingLocation"
+                            name="farmingLocation">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="farmingNeeds">What Support Do You Need?</label>
+                        <textarea id="farmingNeeds" name="farmingNeeds"
+                            placeholder="e.g. Equipment, irrigation, loans, training"></textarea>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 14. PERSON WITH DISABILITY PROFILE -->
+            <section class="form-card category-section"
+                data-category="person-with-disability" hidden>
+
+                <h2>14. Accessibility Profile</h2>
+
+                <p class="section-description">
+                    Share any accessibility preferences that could help us
+                    identify suitable opportunities. You only need to share
+                    what you are comfortable sharing.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="accessibilityNeeds">Accessibility Preferences</label>
+                        <textarea id="accessibilityNeeds"
+                            name="accessibilityNeeds"
+                            placeholder="Tell us what support or accommodations you prefer"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="accessibilityFormat">Preferred Communication Format</label>
+                        <select id="accessibilityFormat"
+                            name="accessibilityFormat">
+                            <option value="">Select preference</option>
+                            <option>Text</option>
+                            <option>Audio</option>
+                            <option>Video</option>
+                            <option>Sign Language</option>
+                            <option>Screen Reader Friendly</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- 15. OTHER PROFILE -->
+            <section class="form-card category-section"
+                data-category="other" hidden>
+
+                <h2>15. Tell Us About Yourself</h2>
+
+                <p class="section-description">
+                    Everyone has a unique journey. Tell us about yours.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="otherBackground">Your Background</label>
+                        <textarea id="otherBackground" name="otherBackground"
+                            placeholder="Tell us a little about yourself"></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="otherGoals">Your Goals and Aspirations</label>
+                        <textarea id="otherGoals" name="otherGoals"
+                            placeholder="What would you like to achieve?"></textarea>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- OPPORTUNITY INTERESTS -->
+            <section class="form-card">
+
+                <h2>16. Opportunity Interests</h2>
+
+                <p class="section-description">
+                    What kind of opportunities would you like to discover?
+                    Select all that interest you.
+                </p>
+
+                <div class="interest-grid">
+
+                    <label class="interest-option">
+                        <input type="checkbox" name="interests" value="Scholarships">
+                        Scholarships
+                    </label>
+
+                    <label class="interest-option">
+                        <input type="checkbox" name="interests" value="Internships">
+                        Internships
+                    </label>
+
+                    <label class="interest-option">
+                        <input type="checkbox" name="interests" value="Jobs">
+                        Jobs
+                    </label>
+
+                    <label class="interest-option">
+                        <input type="checkbox" name="interests" value="Government Schemes">
+                        Government Schemes
+                    </label>
+
+                    <label class="interest-option">
+                        <input type="checkbox" name="interests" value="Grants">
+                        Grants and Financial Aid
+                    </label>
+
+                    <label class="interest-option">
+                        <input type="checkbox" name="interests" value="Business Support">
+                        Business Support
+                    </label>
+
+                    <label class="interest-option">
+                        <input type="checkbox" name="interests" value="Skill Development">
+                        Skill Development
+                    </label>
+
+                    <label class="interest-option">
+                        <input type="checkbox" name="interests" value="Competitions">
+                        Competitions and Hackathons
+                    </label>
+
+                    <label class="interest-option">
+                        <input type="checkbox" name="interests" value="Study Abroad">
+                        Study Abroad
+                    </label>
+
+                    <label class="interest-option">
+                        <input type="checkbox" name="interests" value="Fellowships">
+                        Fellowships and Research
+                    </label>
+
+                    <label class="interest-option">
+                        <input type="checkbox" name="interests" value="Agriculture">
+                        Agriculture Support
+                    </label>
+
+                    <label class="interest-option">
+                        <input type="checkbox" name="interests" value="Entrepreneurship">
+                        Entrepreneurship
+                    </label>
+
+                </div>
+
+            </section>
+
+
+            <!-- SUBMIT -->
+            <div class="submit-section">
+
+                <p>
+                    Your information will help us personalise your
+                    Opportunity Compass experience.
+                </p>
+
+                <button type="submit" id="saveProfileButton">
+                    Save My Profile
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+    <script src="profile.js"></script>
+
+</body>
+</html>

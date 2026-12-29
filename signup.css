@@ -1,0 +1,238 @@
+/* ===== BASIC RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== COLOUR PALETTE ===== */
+:root {
+    --background: #252932;
+    --surface: #343a45;
+
+    --text: #f5f5f7;
+    --muted: #b5bac5;
+    --border: #505866;
+
+    --primary: #91c5ed;
+    --primary-hover: #b2d9f5;
+
+    --soft-blue: #dceafa;
+    --pink: #f5b8c6;
+    --dusty-rose: #c98796;
+
+    --green: #78b994;
+    --yellow: #d9bd78;
+    --red: #bd737b;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.signup-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* ===== LEFT WELCOME SECTION ===== */
+.welcome-section {
+    background-color: var(--soft-blue);
+    padding: 45px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #252b36;
+    text-decoration: none;
+}
+
+.logo span:not(.logo-star) {
+    color: rgb(251, 177, 190);
+}
+
+.logo-star {
+    display: inline-block;
+    font-size: 25px;
+    margin-right: 3px;
+    filter: sepia(1) saturate(4) hue-rotate(5deg)
+            drop-shadow(0 0 5px rgba(218, 165, 32, 0.5));
+    vertical-align: -3px;
+}
+
+/* WELCOME CONTENT */
+.welcome-content {
+    max-width: 500px;
+    margin: auto 0;
+    padding: 70px 0;
+}
+
+.welcome-label {
+    color: #648bc4;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 24px;
+}
+
+.welcome-content h1 {
+    color: #252932;
+    font-size: clamp(36px, 4vw, 54px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+}
+
+.welcome-content h1 span {
+    color: #648bc4;
+}
+
+.welcome-description {
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 430px;
+    margin-bottom: 30px;
+}
+
+.welcome-tagline {
+    color: #648bc4;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* ===== RIGHT FORM SECTION ===== */
+.form-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 8%;
+    background-color: var(--background);
+}
+
+.signup-card {
+    width: 100%;
+    max-width: 420px;
+    color: var(--text);
+}
+
+.signup-card h2 {
+    font-size: 32px;
+    margin-bottom: 9px;
+    color: var(--text);
+}
+
+.form-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+/* ===== FORM FIELDS ===== */
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: var(--text);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+}
+
+.form-group input::placeholder {
+    color: var(--muted);
+}
+
+/* ===== CREATE ACCOUNT BUTTON ===== */
+.create-account-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary);
+    color: #252932;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.create-account-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+/* ===== LOGIN LINK ===== */
+.login-text {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.login-text a {
+    color: var(--pink);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 800px) {
+    .signup-container {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section {
+        min-height: 380px;
+        padding: 30px 8%;
+    }
+
+    .welcome-content {
+        padding: 55px 0 30px;
+    }
+
+    .form-section {
+        padding: 55px 8%;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-content h1 {
+        font-size: 36px;
+    }
+
+    .signup-card h2 {
+        font-size: 28px;
+    }
+}

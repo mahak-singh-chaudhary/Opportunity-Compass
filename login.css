@@ -1,0 +1,197 @@
+:root {
+    --background: #292E38;
+    --surface: #363C47;
+    --text: #F5F5F7;
+    --muted: #B5BAC5;
+    --border: #505866;
+    --primary: #91C5ED;
+    --primary-hover: #B2D9F5;
+    --soft-blue: #DCEAFA;
+    --pink: #F5B8C6;
+    --dusty-rose: #C98796;
+    --green: #78B994;
+    --yellow: #D9BD78;
+    --red: #BD737B;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    min-height: 100vh;
+}
+
+.login-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Left Welcome Section */
+
+.login-welcome {
+    width: 40%;
+    background: var(--soft-blue);
+    color: var(--background);
+    padding: 45px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--dusty-rose);
+}
+
+.welcome-content {
+    max-width: 480px;
+}
+
+.welcome-content h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.welcome-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #505866;
+}
+
+.welcome-footer {
+    font-size: 13px;
+    color: #727B89;
+}
+
+/* Right Login Section */
+
+.login-form-section {
+    width: 60%;
+    background: var(--background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-form h2 {
+    color: var(--text);
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.form-subtitle {
+    color: var(--muted);
+    margin-bottom: 35px;
+    font-size: 14px;
+}
+
+.login-form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-form label {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 23px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+
+.login-form input:focus {
+    border-color: var(--primary);
+}
+
+.login-form input::placeholder {
+    color: var(--muted);
+}
+
+.login-form button {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary);
+    color: var(--background);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-form button:hover {
+    background: var(--primary-hover);
+}
+
+.signup-link {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.signup-link a {
+    color: var(--pink);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .login-container {
+        flex-direction: column;
+    }
+
+    .login-welcome,
+    .login-form-section {
+        width: 100%;
+    }
+
+    .login-welcome {
+        min-height: 300px;
+        padding: 35px 8%;
+    }
+
+    .welcome-content {
+        margin: 45px 0;
+    }
+
+    .welcome-content h1 {
+        font-size: 32px;
+    }
+
+    .login-form-section {
+        padding: 50px 25px;
+    }
+}

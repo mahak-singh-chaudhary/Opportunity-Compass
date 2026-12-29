@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Interests | Opportunity Compass</title>
+    <link rel="stylesheet" href="choose-profile.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">💫 Opportunity <span>Compass</span></a>
+        <span class="step-label">Personalise Your Experience</span>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <p class="eyebrow">YOUR OPPORTUNITY JOURNEY STARTS HERE</p>
+            <h1>What opportunities interest you?</h1>
+            <p>Select all the areas you'd like to explore. Our AI will use your interests and profile to discover relevant opportunities for you.</p>
+        </section>
+
+        <div class="selection-info">
+            <span id="selectedCount">0 interests selected</span>
+            <button type="button" id="clearAll">Clear All</button>
+        </div>
+
+        <form id="interestForm">
+
+            <section class="category-section">
+                <h2>🎓 Education & Learning</h2>
+                <div class="interest-grid">
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Scholarships"><span>Scholarships</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Fellowships"><span>Fellowships</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Internships"><span>Internships</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Apprenticeships"><span>Apprenticeships</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Student Exchange"><span>Student Exchange</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Hackathons"><span>Hackathons</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Competitions and Olympiads"><span>Competitions & Olympiads</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Free Courses"><span>Free Courses & Certifications</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Bootcamps"><span>Bootcamps</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Mentorship"><span>Mentorship & Coaching</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Assistantships"><span>Teaching & Research Assistantships</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Education Loans"><span>Education Loans & Subsidies</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Travel Grants"><span>Travel & Conference Grants</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Fee Waivers"><span>Fee Waivers & Stipends</span></label>
+                </div>
+            </section>
+
+            <section class="category-section">
+                <h2>💼 Jobs & Career</h2>
+                <div class="interest-grid">
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Full-Time Jobs"><span>Full-Time Jobs</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Part-Time Jobs"><span>Part-Time Jobs</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Remote Jobs"><span>Remote & Work-From-Home Jobs</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Government Jobs"><span>Government & PSU Jobs</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Freelancing"><span>Freelancing & Contract Work</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Gig Work"><span>Gig Work & Microtasks</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Returnships"><span>Returnship Programs</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Job Fairs"><span>Job Fairs & Recruitment Drives</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Skill Training"><span>Vocational & Skill Training</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Career Guidance"><span>Placement & Career Guidance</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Overseas Employment"><span>Overseas Jobs & Work Visas</span></label>
+                </div>
+            </section>
+
+            <section class="category-section">
+                <h2>🚀 Business & Entrepreneurship</h2>
+                <div class="interest-grid">
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Startup Funding"><span>Startup & Seed Funding</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Business Grants"><span>Government & Private Grants</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Incubators"><span>Incubators & Accelerators</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Business Loans"><span>Business Loans & Credit</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Business Subsidies"><span>Business Subsidies & Tax Benefits</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Angel Investment"><span>Angel Investment & Venture Capital</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Crowdfunding"><span>Crowdfunding</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Pitch Competitions"><span>Pitch Competitions & Demo Days</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Government Tenders"><span>Government Tenders & Procurement</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Export Support"><span>Export & Import Support</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="SHG Support"><span>Self-Help Group Financing</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="IP Support"><span>Patent & Intellectual Property Support</span></label>
+                </div>
+            </section>
+
+            <section class="category-section">
+                <h2>👨‍👩‍👧 Women, Children & Families</h2>
+                <div class="interest-grid">
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Child Education"><span>Child Education & Savings Schemes</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Maternity Benefits"><span>Maternity & Paternity Benefits</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Childcare"><span>Childcare & Creche Support</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Women Entrepreneurship"><span>Women Entrepreneurship Support</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Women Housing"><span>Women's Hostels & Housing</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Legal Aid"><span>Legal Aid & Protection</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Leadership Training"><span>Leadership & Self-Defence Training</span></label>
+                </div>
+            </section>
+
+            <section class="category-section">
+                <h2>🧑‍🌾 Workers, Labourers & Farmers</h2>
+                <div class="interest-grid">
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Wage Employment"><span>Daily Wage & Employment Support</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Worker Welfare"><span>Worker Registration & Welfare</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Migrant Worker Support"><span>Migrant Worker Support</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Artisan Support"><span>Artisan & Handicraft Support</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Agricultural Subsidies"><span>Agricultural Subsidies</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Crop Insurance"><span>Crop & Livestock Insurance</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Farmer Income Support"><span>Farmer Income Support</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Dairy and Cooperative Loans"><span>Dairy & Cooperative Loans</span></label>
+                </div>
+            </section>
+
+            <section class="category-section">
+                <h2>👴 Senior Citizens & Elderly</h2>
+                <div class="interest-grid">
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Old Age Pension"><span>Old-Age Pensions</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Widow Pension"><span>Widow & Disability Pensions</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Senior Savings"><span>Senior Citizen Savings Benefits</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Senior Tax Benefits"><span>Tax Benefits & Exemptions</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Senior Travel"><span>Travel & Transport Benefits</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Elder Care"><span>Elder Care & Assisted Living</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Second Career"><span>Second-Career Opportunities</span></label>
+                </div>
+            </section>
+
+            <section class="category-section">
+                <h2>🏥 Healthcare & Financial Protection</h2>
+                <div class="interest-grid">
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Health Insurance"><span>Health Insurance & Medical Assistance</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Life Insurance"><span>Life & Accident Insurance</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Vaccination"><span>Free Vaccination & Health Checkups</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Affordable Medicines"><span>Low-Cost Medicines</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Mental Health"><span>Mental Health Support</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Disability Support"><span>Disability Benefits & Assistive Devices</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Housing Subsidies"><span>Housing Subsidies</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Utility Subsidies"><span>Electricity, LPG & Water Subsidies</span></label>
+                </div>
+            </section>
+
+            <section class="category-section">
+                <h2>🎨 Creators, Artists & Digital Earnings</h2>
+                <div class="interest-grid">
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Creator Monetisation"><span>Creator Funds & Ad Revenue</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Brand Sponsorships"><span>Brand Sponsorships & Affiliate Marketing</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Arts Grants"><span>Art, Film & Literature Grants</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Artist Residencies"><span>Artist & Writer Residencies</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Royalties"><span>Licensing & Royalties</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Bounties"><span>Bug Bounties & Digital Bounties</span></label>
+                </div>
+            </section>
+
+            <section class="category-section">
+                <h2>🌍 International & Abroad</h2>
+                <div class="interest-grid">
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Study Abroad"><span>Study Abroad</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="International Scholarships"><span>International Scholarships</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="International Internships"><span>International Internships</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="International Fellowships"><span>International Fellowships</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="International Conferences"><span>International Conferences & Exchanges</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="International Grants"><span>International Grants & Funding</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Overseas Volunteering"><span>Overseas Volunteering</span></label>
+                </div>
+            </section>
+
+            <section class="category-section">
+                <h2>🤝 Volunteering & Civic Participation</h2>
+                <div class="interest-grid">
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Volunteering"><span>Volunteering & Social Service</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="NGO Grants"><span>NGO & CSR Grants</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Youth Parliament"><span>Youth Parliaments & Civic Councils</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Humanitarian Fellowships"><span>Humanitarian Fellowships</span></label>
+                    <label class="interest-card"><input type="checkbox" name="interests" value="Community Projects"><span>Community Development Projects</span></label>
+                </div>
+            </section>
+
+            <div class="form-actions">
+                <p id="selectionMessage">Select at least one interest to continue.</p>
+                <button type="submit" id="continueButton" disabled>Continue →</button>
+            </div>
+
+        </form>
+    </main>
+
+    <script src="choose-profile.js"></script>
+</body>
+</html>
